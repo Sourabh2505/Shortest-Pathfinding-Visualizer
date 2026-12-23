@@ -23,7 +23,7 @@ function parseNetwork(text,directed=false){
 }
 function gridHeuristic(rows,cols,terrain,end){const w=Math.min(...terrain.filter(x=>x!==null));const er=Math.floor(end/cols),ec=end%cols;return i=>(Math.abs(Math.floor(i/cols)-er)+Math.abs(i%cols-ec))*w;}
 function presetGrid(rows,cols,type,start,end,rand=Math.random){const n=rows*cols,t=Array(n).fill(1);const idx=(r,c)=>r*cols+c;
- if(type==='demo'){const mid=Math.floor(rows/2),a=Math.floor(cols/5),b=Math.floor(cols*4/5);for(let c=a+2;c<b-1;c++)t[idx(mid,c)]=9;const wallCol=Math.floor(cols/2);for(let r=1;r<rows-1;r++)if(r!==mid-2&&r!==mid)t[idx(r,wallCol)]=null;for(let c=2;c<cols-2;c+=4)t[idx(Math.min(rows-1,mid+2),c)]=5;}
+ if(type==='demo'){const mid=Math.floor(rows/2),a=Math.floor(cols/5),b=Math.floor(cols*4/5);for(let c=a+2;c<b-1;c++)t[idx(mid,c)]=9;const wallCol=Math.floor(cols/2);for(let r=1;r<Math.max(2,mid-1);r++)t[idx(r,wallCol)]=null;for(let r=mid+3;r<rows-1;r++)t[idx(r,wallCol)]=null;for(let c=2;c<cols-2;c+=4)t[idx(Math.min(rows-1,mid+2),c)]=5;}
  else if(type==='random'){for(let i=0;i<n;i++)t[i]=rand()<.18?null:rand()<.23?5:1;}
  else if(type==='maze'){for(let c=2;c<cols-1;c+=3){const gap=1+Math.floor(rand()*(rows-2));for(let r=0;r<rows;r++)if(r!==gap)t[idx(r,c)]=null;}}
  else if(type==='unreachable'){const r=Math.floor(end/cols),c=end%cols;for(const [y,x] of [[r-1,c],[r+1,c],[r,c-1],[r,c+1]])if(y>=0&&y<rows&&x>=0&&x<cols&&idx(y,x)!==start)t[idx(y,x)]=null;}
