@@ -8,7 +8,7 @@ An interactive, dependency-free environment for exploring shortest paths on weig
 
 ## Explore two workspaces
 
-- **Grid Lab:** inspect without editing, draw walls and choose weighted terrain costs, drag source/target cells, clear terrain or undo/redo edits, inspect distances, and load empty, maze, weighted-detour, random or blocked-target presets.
+- **Grid Lab:** draw walls and choose weighted terrain costs, drag source/target cells, undo/redo edits, inspect distances, and load empty, maze, weighted-detour, random or blocked-target presets.
 - **Graph Lab:** define your own weighted edge list (up to 28 vertices and 100 edges), switch directed/undirected edges, choose endpoints, and drag vertices to rearrange their layout. The network editor validates invalid weights, duplicate edges and vertex names.
 
 Both workspaces have live path-cost and operation counters, animated frontier/settled/route states, an open-set inspector, vertex distances and predecessors, algorithm explanations, playback with reverse stepping, timeline scrubbing, and a jump-to-result control. Use Compare to run all three algorithms on the same network and inspect their results without altering the current trace.
@@ -37,7 +37,7 @@ Visit `http://localhost:8000`. No npm install or build is required.
 
 ## Controls
 
-- **Grid:** choose a painting tool to click or drag; Inspect is the default safe mode; drag source or target to relocate them. Right-click a cell or use the inspector dropdown to inspect distances. Use Undo and Redo to restore terrain edits.
+- **Grid:** click or drag to paint terrain; drag source or target to relocate them. Right-click a cell or use the inspector dropdown to inspect distances. Use Undo and Redo to restore terrain edits.
 - **Graph:** click Edit network and enter edges as `A B 4` (source, target, weight), one per line. List an isolated vertex on its own line. Apply and select source/target. Drag vertices to rearrange.
 - **Playback:** Visualize, Pause, Resume, previous/next, Reset (keeps network), Result, or scrub the timeline. High speeds batch trace frames; manual stepping visits every frame.
 - **Keyboard:** Space (play/pause), Left/Right (step), R (reset). Focus grid cells and press Enter to apply a tool.
