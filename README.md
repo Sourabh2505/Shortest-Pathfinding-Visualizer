@@ -1,49 +1,46 @@
-# RouteLab — Shortest Path Finder
+# RouteLab — Pathfinding Studio
 
-An interactive, browser-based weighted-grid visualization of Dijkstra's shortest-path algorithm. Explore how a binary min-heap and adjacency lists work together to determine the cheapest route.
+An interactive, dependency-free environment for exploring shortest paths on weighted grids and custom graphs.
 
 **Live Demo:** [Open RouteLab](https://sourabh2505.github.io/Shortest-Pathfinding-Visualizer/)
 
 **Source Code:** [GitHub Repository](https://github.com/Sourabh2505/Shortest-Pathfinding-Visualizer)
 
-## Features
+## Explore two workspaces
 
-- Draw walls and weighted cells; move source and target independently.
-- Interactive, responsive grid with three sizes and randomly generated terrain.
-- Dijkstra using an adjacency list, indexed binary min-heap, and decrease-key operations.
-- Animated node settlement, edge relaxation, frontier and shortest-path highlighting.
-- Start, pause, resume, replay, previous/next operation, reset and timeline scrubbing.
-- Live statistics: settled nodes, relaxation attempts, heap size, path cost and edge count.
-- Priority-queue display, highlighted algorithm steps, keyboard shortcuts and light/dark theme.
-- Dependency-free HTML, CSS and JavaScript.
+- **Grid Lab:** draw walls and choose weighted terrain costs, drag source/target cells, undo/redo edits, inspect distances, and load empty, maze, weighted-detour, random or blocked-target presets.
+- **Graph Lab:** define your own weighted edge list (up to 28 vertices and 100 edges), switch directed/undirected edges, choose endpoints, and drag vertices to rearrange their layout. The network editor validates invalid weights, duplicate edges and vertex names.
 
-## Algorithm
+Both workspaces have live path-cost and operation counters, animated frontier/settled/route states, an open-set inspector, vertex distances and predecessors, algorithm explanations, playback with reverse stepping, timeline scrubbing, and a jump-to-result control. Use Compare to run all three algorithms on the same network and inspect their results without altering the current trace.
 
-Every traversable cell is a vertex. Its orthogonal neighbors form the adjacency list. Moving into a neighbor costs that cell's non-negative weight; the source begins at distance zero. Walls have no edges. An indexed heap maintains at most one entry per unsettled vertex.
+## Algorithms
 
-The algorithm extracts the minimum-distance vertex, relaxes its outgoing edges, and decreases heap keys when a better distance is found. Once the target is settled, predecessor links recover the cheapest route. If the queue empties first, the target is unreachable.
+| Algorithm | What it finds | Time | Extra search space |
+| --- | --- | --- | --- |
+| Dijkstra | Minimum total weight | O((V + E) log V) | O(V) |
+| A* | Minimum total weight | O((V + E) log V) with the consistent heuristics used here | O(V) |
+| BFS | Minimum number of edges, not necessarily minimum weight | O(V + E) | O(V) |
 
-| Measure | Complexity |
-| --- | --- |
-| Search running time | O((V + E) log V) |
-| Extra search memory | O(V) |
-| Adjacency-list storage | O(V + E) |
+Dijkstra and A* use adjacency lists and an indexed binary min-heap with decrease-key. A* uses Manhattan distance multiplied by the minimum traversable cell weight in Grid Lab, and a zero heuristic in Graph Lab. BFS uses a FIFO queue. All algorithms accept non-negative weights; graph mode supports zero-weight edges. Grid movement is orthogonal, and moving into a cell incurs its weight. The source costs zero.
 
-Complexities refer to the underlying algorithm without trace generation. Replay mode stores snapshots of distances, settled nodes, and heap entries at each operation; it therefore costs additional memory and time. Heap snapshots are sorted for presentation only, not for queue operations.
+Adjacency-list storage is O(V + E). Complexity excludes replay traces, which store per-operation snapshots of distances, predecessors, settled vertices, and the open set. Display snapshots are sorted for presentation only; the actual search uses the indexed heap.
 
 ## Run locally
 
-Open `index.html` in a modern browser, or serve the repository with:
+Open `index.html` in a modern browser, or run:
 
 ```sh
 python3 -m http.server 8000
 ```
 
-Then open `http://localhost:8000`. No npm install or build is required.
+Visit `http://localhost:8000`. No npm install or build is required.
 
 ## Controls
 
-Choose Wall, Weight, Erase, Start or Target and click a cell. Drag to paint terrain. Visualize starts the search. Pause to step through operations or scrub the timeline. Reset keeps the terrain; Clear grid removes walls and weights. Keyboard shortcuts: Space (play/pause), Left/Right (step), R (reset).
+- **Grid:** click or drag to paint terrain; drag source or target to relocate them. Right-click a cell or use the inspector dropdown to inspect distances. Use Undo and Redo to restore terrain edits.
+- **Graph:** click Edit network and enter edges as `A B 4` (source, target, weight), one per line. List an isolated vertex on its own line. Apply and select source/target. Drag vertices to rearrange.
+- **Playback:** Visualize, Pause, Resume, previous/next, Reset (keeps network), Result, or scrub the timeline. High speeds batch trace frames; manual stepping visits every frame.
+- **Keyboard:** Space (play/pause), Left/Right (step), R (reset). Focus grid cells and press Enter to apply a tool.
 
 ## Tests
 
@@ -51,11 +48,11 @@ Choose Wall, Weight, Erase, Start or Target and click a cell. Drag to paint terr
 node --test tests/*.test.js
 ```
 
-Tests cover heap behavior, weighted detours, unreachable targets, input validation, trace consistency and 100 randomized grids cross-checked against Bellman–Ford.
+The suite covers heap invariants, weighted and unreachable paths, graph parsing, directed and zero-weight edges, trace accuracy, 200 randomized grid comparisons against independent Bellman–Ford oracles, and simulated DOM control tests.
 
 ## Deploy with GitHub Pages
 
-In repository **Settings → Pages**, set **Source** to **GitHub Actions**. The included workflow runs the tests and deploys the static files. After a successful deployment, use the Live Demo link above.
+The included workflow tests changes and deploys the static site. GitHub Pages serves the project from the Live Demo link above.
 
 ## Reference and attribution
 
