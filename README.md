@@ -53,7 +53,3 @@ The suite covers heap invariants, weighted and unreachable paths, graph parsing,
 ## Deploy with GitHub Pages
 
 The included workflow tests changes and deploys the static site. GitHub Pages serves the project from the Live Demo link above.
-
-## Reference and attribution
-
-Inspired by the educational grid-pathfinding concept of [cv692001/dijikstras](https://github.com/cv692001/dijikstras/tree/main/src/PathfindingVisualizer). RouteLab is a separate implementation with a new interface and indexed min-heap algorithm; no third-party source files or image assets are redistributed.
