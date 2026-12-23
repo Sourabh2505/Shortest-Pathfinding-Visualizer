@@ -2,7 +2,7 @@
 
 An interactive, browser-based weighted-grid visualization of Dijkstra's shortest-path algorithm. Explore how a binary min-heap and adjacency lists work together to determine the cheapest route.
 
-**Live Demo:** [Open RouteLab](https://sourabh2505.github.io/Shortest-Pathfinding-Visualizer/) (available once GitHub Pages deployment is enabled)
+**Live Demo:** [Open RouteLab](https://sourabh2505.github.io/Shortest-Pathfinding-Visualizer/)
 
 **Source Code:** [GitHub Repository](https://github.com/Sourabh2505/Shortest-Pathfinding-Visualizer)
 
